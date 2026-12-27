@@ -22,9 +22,9 @@ The data are not included because several files are over GitHub's 100 MB limit (
 | 3. Differential expression | Rounds RSEM values, filters low-expression genes and runs DESeq2 (amplified vs non-amplified). DE = adjusted p < 0.05 and \|log2FC\| > 1. | - |
 | 4. Top 10 DE genes | Ranks DE genes by absolute fold change and adds gene names and chromosome bands. | Table 1, Figure 1 |
 | 5. Pathway enrichment | Over-representation analysis (GO Biological Process and KEGG) of the up- and down-regulated genes with clusterProfiler. | Figure 2 |
-| 6. VST, PCA and heatmap | Variance-stabilising transformation, PCA coloured by ERBB2 status and subtype, heatmap of the top 30 DE genes, and DE gene scores by subtype. | Figures 3 and 4, Table 3 |
-| 7. LASSO Cox regression | LASSO-penalised Cox model of overall survival using VST values of the DE genes (glmnet, 10-fold cross-validation), then median-split Kaplan-Meier curves. | Table 4, Figure 5 |
-| 8. METABRIC validation | (1) Welch t-tests of the TCGA DE genes in METABRIC and (2) the TCGA risk score applied to METABRIC patients without refitting. | Table 5, Figures 6 and 7 |
+| 6. VST, PCA and heatmap | Variance-stabilising transformation, PCA coloured by ERBB2 status and subtype, heatmap of the top 30 DE genes, and DE gene scores by subtype. | Figures 3 and 4, Table 2 |
+| 7. LASSO Cox regression | LASSO-penalised Cox model of overall survival using VST values of the DE genes (glmnet, 10-fold cross-validation), then median-split Kaplan-Meier curves. | Table 3, Figure 5 |
+| 8. METABRIC validation | (1) Welch t-tests of the TCGA DE genes in METABRIC and (2) the TCGA risk score applied to METABRIC patients without refitting. | Table 4, Figures 6 and 7 |
 | 9. Key results summary | Prints every number quoted in the report in one table. | - |
 
 ## How to reproduce the analysis

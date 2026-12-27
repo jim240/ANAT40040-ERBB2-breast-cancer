@@ -416,7 +416,7 @@ png(file.path(fig_dir, "fig5a_cv_curve.png"), width = 6, height = 4.5, units = "
 draw_cv(); invisible(dev.off())
 ```
 
-```{r signature}
+```{r lasso-genes}
 beta <- as.matrix(coef(cvfit, s = "lambda.min"))[, 1]
 beta <- beta[beta != 0]
 stopifnot(length(beta) > 0)   # the risk score below needs at least one selected gene
@@ -561,9 +561,9 @@ p_scatter
 ggsave(file.path(fig_dir, "fig6a_FC_scatter.png"), p_scatter, width = 6, height = 5, dpi = 300)
 ```
 
-## Validation 2: does the TCGA LASSO signature predict survival in METABRIC?
+## Validation 2: does the TCGA LASSO model predict survival in METABRIC?
 
-The 18 gene signature from TCGA is applied to METABRIC unchanged. The same genes and the same β weights are used, and no model is fitted to METABRIC. Because the two datasets are on different scales, each gene is first converted to a z-score within METABRIC (how far above or below that gene's METABRIC average a patient is), matching how the genes were scaled in TCGA. Each patient's risk score is then the sum of z-score × β, as before. If a patient has a missing value for a gene, it is set to z = 0, so that gene neither raises nor lowers their score.
+The 18 gene model from TCGA is applied to METABRIC unchanged. The same genes and the same β weights are used, and nothing is refitted in METABRIC. Because the two datasets are on different scales, each gene is first converted to a z-score within METABRIC (how far above or below that gene's METABRIC average a patient is), matching how the genes were scaled in TCGA. Each patient's risk score is then the sum of z-score × β, as before. If a patient has a missing value for a gene, it is set to z = 0, so that gene neither raises nor lowers their score.
 
 ```{r validation2, fig.width = 6, fig.height = 5.5}
 sig$on_array <- sig$entrez %in% rownames(mb_expr)
@@ -618,7 +618,7 @@ key <- c(
   "Same direction (%)"                   = round(100 * mean(v1$same_dir), 1),
   "Replicated (%)"                       = round(100 * mean(v1$replicated), 1),
   "Top 10 replicated"                    = paste(sum(verdict == "Replicated"), "of", sum(verdict != "Not on array"), "on array"),
-  "Signature genes on array"             = paste(nrow(s2), "of", nrow(sig)),
+  "Model genes on array"                 = paste(nrow(s2), "of", nrow(sig)),
   "METABRIC high vs low risk HR (95% CI)"= hr(cox_mb),
   "METABRIC log-rank p"                  = lr_p(lr_mb),
   "METABRIC C-index"                     = round(c_mb$concordance, 3))
