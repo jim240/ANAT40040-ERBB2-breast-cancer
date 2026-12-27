@@ -1,0 +1,8 @@
+# Only the files below are tracked. Everything else in this folder
+# (data, LaTeX source, figures, tables, caches) is ignored.
+*
+!.gitignore
+!README.md
+!analysis.Rmd
+!analysis.html
+!report.pdf
